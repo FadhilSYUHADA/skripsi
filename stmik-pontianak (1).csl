@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" demote-non-dropping-particle="sort-only" default-locale="id-ID">
+  <info>
+    <title>STMIK Pontianak - Teknik Informatika</title>
+    <id>http://www.zotero.org/styles/stmik-pontianak-teknik-informatika</id>
+    <link href="http://www.zotero.org/styles/stmik-pontianak-teknik-informatika" rel="self"/>
+    <link href="http://www.zotero.org/styles/apa" rel="template"/>
+    <author>
+      <name>Ari Susanto</name>
+      <email>daber.coding@gmail.com</email>
+    </author>
+    <category citation-format="author-date"/>
+    <category field="engineering"/>
+    <summary>Gaya sitasi untuk STMIK Pontianak, Prodi Teknik Informatika, berdasarkan buku pedoman 2023.</summary>
+    <updated>2025-10-02T09:58:51+07:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+  </info>
+
+  <locale xml:lang="id">
+    <terms>
+      <term name="et-al">et al.</term>
+      <term name="and">dan</term>
+      <term name="retrieved">diakses tanggal</term>
+      <term name="in">dalam</term>
+      <term name="available at">tersedia di</term>
+      <term name="edition" form="long">edisi</term>
+      <term name="page" form="short">
+        <single>p.</single>
+        <multiple>pp.</multiple>
+      </term>
+      <term name="volume" form="short">
+        <single>vol.</single>
+        <multiple>vol.</multiple>
+      </term>
+      <term name="issue" form="short">
+        <single>no.</single>
+        <multiple>no.</multiple>
+      </term>
+    </terms>
+  </locale>
+
+  <macro name="author">
+    <names variable="author">
+      <name and="text" delimiter-precedes-last="always" initialize-with=". " name-as-sort-order="first"/>
+      <label form="short" prefix=", "/>
+      <substitute>
+        <names variable="editor"/>
+        <names variable="translator"/>
+        <text macro="title"/>
+      </substitute>
+    </names>
+  </macro>
+
+  <macro name="author-short">
+    <names variable="author">
+      <name form="short" and="text" delimiter-precedes-last="never" initialize-with=". "/>
+      <substitute>
+        <names variable="editor"/>
+        <names variable="translator"/>
+        <text macro="title"/>
+      </substitute>
+    </names>
+  </macro>
+
+  <macro name="year-date">
+    <date variable="issued">
+      <date-part name="year"/>
+    </date>
+  </macro>
+
+  <macro name="title">
+    <choose>
+      <if type="book thesis" match="any">
+        <text variable="title" font-style="italic"/>
+      </if>
+      <else>
+        <text variable="title"/>
+      </else>
+    </choose>
+  </macro>
+  
+  <macro name="publisher">
+    <group delimiter=", ">
+      <text variable="publisher"/>
+      <text variable="publisher-place"/>
+    </group>
+  </macro>
+
+  <macro name="access">
+    <choose>
+      <if type="webpage post-weblog" match="any">
+          <group delimiter=", ">
+            <text variable="URL" font-style="italic"/>
+            <group delimiter=" ">
+              <text term="retrieved"/>
+              <date variable="accessed" form="text" date-parts="year-month-day"/>
+            </group>
+          </group>
+      </if>
+      <else-if type="article-journal">
+        <choose>
+            <if variable="URL">
+              <group delimiter=", ">
+                 <text variable="URL"/>
+                 <group delimiter=" ">
+                    <text term="retrieved"/>
+                    <date variable="accessed" form="text" date-parts="year-month-day"/>
+                 </group>
+              </group>
+            </if>
+        </choose>
+      </else-if>
+    </choose>
+  </macro>
+
+  <citation et-al-min="3" et-al-use-first="1" disambiguate-add-year-suffix="true" collapse="year">
+    <sort>
+      <key macro="author-short"/>
+      <key macro="year-date"/>
+    </sort>
+    <layout prefix="(" suffix=")" delimiter="; ">
+      <group delimiter=", ">
+        <text macro="author-short"/>
+        <text macro="year-date"/>
+      </group>
+      <group prefix=":">
+        <text variable="locator"/>
+      </group>
+    </layout>
+  </citation>
+
+  <bibliography hanging-indent="true" entry-spacing="0">
+    <sort>
+      <key macro="author"/>
+      <key macro="year-date"/>
+      <key variable="title"/>
+    </sort>
+    <layout suffix=".">
+      <group delimiter=", ">
+        <text macro="author"/>
+        <text macro="year-date"/>
+      </group>
+      
+      <choose>
+        <if type="book">
+          <group prefix=", " delimiter=", ">
+            <text macro="title"/>
+            <group>
+              <text term="edition" form="long" suffix=" "/>
+              <text variable="edition"/>
+            </group>
+            <text macro="publisher"/>
+          </group>
+        </if>
+        <else-if type="chapter paper-conference" match="any">
+          <group prefix=", " delimiter=", ">
+            <text variable="title"/>
+            <group>
+                <text term="in" text-case="capitalize-first" suffix=" "/>
+                <names variable="editor translator" delimiter=", ">
+                  <name and="text" initialize-with=". "/>
+                  <label form="short" prefix=", "/>
+                </names>
+            </group>
+            <text variable="container-title" font-style="italic"/>
+            <text variable="publisher-place"/>
+          </group>
+        </else-if>
+        <else-if type="thesis">
+          <group prefix=", " delimiter=", ">
+            <text variable="title"/>
+            <text variable="genre" font-style="italic"/>
+            <text variable="publisher"/>
+            <text variable="publisher-place"/>
+          </group>
+        </else-if>
+        <else-if type="webpage post-weblog" match="any">
+           <group prefix=", " delimiter=", ">
+              <text variable="title"/>
+              <text macro="access"/>
+           </group>
+        </else-if>
+        <else>
+          <group prefix=", " delimiter=", ">
+            <text macro="title"/>
+            <text variable="container-title" font-style="italic"/>
+            <group>
+              <text term="volume" form="short" suffix=" "/>
+              <text variable="volume"/>
+            </group>
+            <group>
+              <text term="issue" form="short" suffix=" "/>
+              <text variable="issue"/>
+            </group>
+            <group>
+               <text term="page" form="short" suffix=" "/>
+               <text variable="page"/>
+            </group>
+            <text macro="access"/>
+          </group>
+        </else>
+      </choose>
+    </layout>
+  </bibliography>
+</style>
